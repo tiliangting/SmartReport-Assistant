@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- 选择周 -->
+  <view class="card">
+    <view class="card-title">选择周次</view>
+    <picker mode="selector" range="{{weekLabels}}" value="{{weekIndex}}" bindchange="onWeekChange">
+      <view class="week-picker">
+        <view>
+          <view class="week-label">{{weekLabels[weekIndex]}}</view>
+          <view class="muted">{{weeks[weekIndex]}} ~ {{weekEnds[weekIndex]}}（{{weekIndex === 0 ? '本周' : weekIndex + ' 周前'}}）</view>
+        </view>
+        <view class="picker-arrow">▾</view>
+      </view>
+    </picker>
+    <view class="record-count" wx:if="{{checked}}">
+      本周已记录 <text class="count-num">{{recordCount}}</text> 条工作事项
+      <text wx:if="{{recordCount === 0}}" class="warn-text">（建议先到"记录"页补充本周工作内容）</text>
+    </view>
+  </view>
+
+  <!-- 选择模板 -->
+  <view class="card">
+    <view class="card-title">选择周报风格</view>
+    <view
+      class="tpl-item {{selectedTemplate === item.code ? 'tpl-active' : ''}}"
+      wx:for="{{templates}}"
+      wx:key="code"
+      bindtap="selectTemplate"
+      data-code="{{item.code}}"
+    >
+      <view class="tpl-head">
+        <view class="tpl-name">{{item.name}}</view>
+        <view class="tpl-radio {{selectedTemplate === item.code ? 'radio-on' : ''}}"></view>
+      </view>
+      <view class="tpl-desc">{{item.description}}</view>
+      <view class="tpl-sections">
+        <text class="section-chip" wx:for="{{item.structure}}" wx:for-item="sec" wx:key="section">{{sec.section}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary generate-btn" bindtap="generate" loading="{{generating}}">
+    {{generating ? 'AI 正在整理中…' : '✨ 一键生成周报'}}
+  </button>
+  <view class="gen-tip">生成内容由大语言模型自动整理，可预览后手动编辑微调</view>
+</view>

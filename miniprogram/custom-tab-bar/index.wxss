@@ -1,0 +1,139 @@
+.tab-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: #ffffff;
+  border-top: 1rpx solid #EEF0F4;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  height: 110rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9AA0A8;
+}
+
+.tab-item.active .tab-icon {
+  color: #17B8BF;
+}
+
+.tab-text {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9AA0A8;
+  line-height: 1.2;
+}
+
+.tab-item.active .tab-text {
+  color: #17B8BF;
+  font-weight: 600;
+}
+
+/* 记录：列表图标（无圆底） */
+.ico-record {
+  width: 38rpx;
+  height: 38rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 9rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.ico-record .ico-bar {
+  width: 20rpx;
+  height: 3rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+  margin: 3rpx 0;
+}
+
+/* 看板：剪贴板图标 */
+.ico-stats {
+  width: 34rpx;
+  height: 38rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 6rpx;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.ico-stats .ico-clip {
+  position: absolute;
+  top: -7rpx;
+  width: 18rpx;
+  height: 8rpx;
+  border: 3rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 5rpx 5rpx 0 0;
+  background: #fff;
+}
+
+.ico-stats .ico-bar {
+  width: 18rpx;
+  height: 3rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+  margin: 3rpx 0;
+}
+
+/* 我的：人形图标（选中实心） */
+.ico-profile {
+  width: 40rpx;
+  height: 44rpx;
+  position: relative;
+}
+
+.ico-profile .ico-head {
+  position: absolute;
+  top: 1rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18rpx;
+  height: 18rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ico-profile .ico-body {
+  position: absolute;
+  bottom: 1rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34rpx;
+  height: 20rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 17rpx 17rpx 5rpx 5rpx;
+  box-sizing: border-box;
+}
+
+.tab-item.active .ico-profile .ico-head,
+.tab-item.active .ico-profile .ico-body {
+  background: currentColor;
+}

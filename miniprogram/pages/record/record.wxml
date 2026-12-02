@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card">
+    <view class="form-row">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{form.record_date}}" bindchange="onDateChange">
+        <view class="form-value">{{form.record_date}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <view class="form-label">类型</view>
+      <picker mode="selector" range="{{taskTypes}}" value="{{taskTypeIndex}}" bindchange="onTypeChange">
+        <view class="form-value">
+          <text class="tag {{tagClass(form.task_type)}}">{{form.task_type}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-label" style="margin-bottom:16rpx">工作内容</view>
+    <textarea
+      class="content-input"
+      placeholder="记录今天完成的工作要点，例如：完成登录模块开发、修复统计接口bug……"
+      value="{{form.content}}"
+      bindinput="onContent"
+      maxlength="2000"
+      auto-height
+    />
+    <view class="char-count">{{form.content.length}}/2000</view>
+  </view>
+
+  <!-- 语音输入 -->
+  <view class="voice-area">
+    <view class="voice-btn {{recording ? 'recording' : ''}} {{recognizing ? 'busy' : ''}}" bindtap="toggleVoice">
+      <view class="voice-icon">{{recording ? '⏹' : '🎤'}}</view>
+      <view class="voice-text">{{recording ? '正在聆听，点击结束' : (recognizing ? '正在识别…' : '点击开始说话，自动转文字')}}</view>
+    </view>
+    <view class="voice-tip" wx:if="{{voiceHint}}">{{voiceHint}}</view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="save" loading="{{saving}}">保 存</button>
+</view>

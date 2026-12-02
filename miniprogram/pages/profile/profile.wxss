@@ -1,0 +1,165 @@
+.user-card {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5FD6D9, #17B8BF);
+  position: relative;
+  margin-right: 26rpx;
+  flex-shrink: 0;
+}
+
+.avatar-head {
+  position: absolute;
+  width: 34rpx;
+  height: 34rpx;
+  border: 4rpx solid #fff;
+  border-radius: 50%;
+  top: 24rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+
+.avatar-body {
+  position: absolute;
+  width: 58rpx;
+  height: 34rpx;
+  border: 4rpx solid #fff;
+  border-radius: 30rpx 30rpx 0 0;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #252324;
+}
+
+.user-role {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8A8F99;
+}
+
+.style-desc {
+  margin-bottom: 20rpx;
+  line-height: 1.7;
+  font-size: 24rpx;
+}
+
+.form-label {
+  font-size: 27rpx;
+  color: #303030;
+  font-weight: 600;
+  margin: 24rpx 0 14rpx;
+}
+
+.option-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.option {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 14rpx;
+  font-size: 27rpx;
+  color: #606060;
+  background: #fff;
+  border: 1rpx solid #E5E8F0;
+  transition: all 0.15s;
+}
+
+.option-on {
+  background: #17B8BF;
+  color: #fff;
+  font-weight: 600;
+  border-color: #17B8BF;
+}
+
+.terms-input {
+  border: 1rpx solid #E5E8F0;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  background: #F5F6F9;
+  min-height: 120rpx;
+}
+
+.center-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 36rpx;
+}
+
+.save-style-btn {
+  width: 100%;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  background: #DCF0F0;
+  color: #0E8A90;
+  border: none;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.save-style-btn::after {
+  border: none;
+}
+
+.logout-wrap {
+  margin-top: 36rpx;
+}
+
+.menu-card {
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 4rpx;
+  font-size: 30rpx;
+  color: #303030;
+  border-bottom: 1rpx solid #F0F2F7;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-arrow {
+  color: #C4C8D2;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  background: #fff;
+  color: #E5484D;
+  border: none;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.logout-btn::after {
+  border: none;
+}

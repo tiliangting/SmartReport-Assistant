@@ -1,0 +1,55 @@
+<view class="container tab-page">
+  <!-- 用户信息 -->
+  <view class="card user-card">
+    <view class="avatar">
+      <view class="avatar-head"></view>
+      <view class="avatar-body"></view>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.nickname || '微信用户'}}</view>
+      <view class="user-role">{{userInfo.role === 'admin' ? '管理员' : '普通用户'}}</view>
+    </view>
+  </view>
+
+  <!-- 风格设置（风格学习） -->
+  <view class="card">
+    <view class="card-title">个人风格设置</view>
+    <view class="muted style-desc">AI 生成周报会学习你的偏好，也可以手动编辑调整，定稿后持续适配你的写作习惯。</view>
+
+    <view class="form-label">详细偏好</view>
+    <view class="option-row">
+      <view class="option {{style.detail_level === 'brief' ? 'option-on' : ''}}" data-key="detail_level" data-val="brief" bindtap="pickOption">简洁</view>
+      <view class="option {{style.detail_level === 'standard' ? 'option-on' : ''}}" data-key="detail_level" data-val="standard" bindtap="pickOption">标准</view>
+      <view class="option {{style.detail_level === 'detailed' ? 'option-on' : ''}}" data-key="detail_level" data-val="detailed" bindtap="pickOption">详细</view>
+    </view>
+
+    <view class="form-label">语言语气</view>
+    <view class="option-row">
+      <view class="option {{style.tone === 'professional' ? 'option-on' : ''}}" data-key="tone" data-val="professional" bindtap="pickOption">专业正式</view>
+      <view class="option {{style.tone === 'casual' ? 'option-on' : ''}}" data-key="tone" data-val="casual" bindtap="pickOption">轻松口语</view>
+    </view>
+
+    <view class="form-label">常用术语（逗号分隔，生成时优先使用）</view>
+    <input class="terms-input" placeholder="常用术语，逗号分隔，如：迭代、需求评审、联调、版本上线" value="{{style.custom_terms}}" bindinput="onTerms" />
+
+    <view class="center-btn-wrap">
+      <view class="save-style-btn" bindtap="saveStyle">{{savingStyle ? '保存中…' : '保存风格设置'}}</view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goHistory">
+      <text>历史周报</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goGenerate">
+      <text>生成周报</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="center-btn-wrap logout-wrap">
+    <view class="logout-btn" bindtap="logout">退出登录</view>
+  </view>
+</view>

@@ -1,0 +1,134 @@
+.quick-card {
+  display: flex;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx 12rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.04);
+}
+
+.quick-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-icon {
+  width: 88rpx;
+  height: 88rpx;
+}
+
+.quick-text {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #303030;
+  font-weight: 500;
+}
+
+.date-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 26rpx 20rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.04);
+}
+
+.date-arrow {
+  width: 60rpx;
+  text-align: center;
+  font-size: 52rpx;
+  color: #17B8BF;
+  line-height: 1;
+}
+
+.date-center {
+  flex: 1;
+  text-align: center;
+}
+
+.date-text {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #252324;
+  letter-spacing: 1rpx;
+}
+
+.date-week {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8A8F99;
+}
+
+.record-item {
+  position: relative;
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.source-tag {
+  font-size: 22rpx;
+  color: #8A8F99;
+}
+
+.record-content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #303030;
+  padding-bottom: 8rpx;
+}
+
+.record-del {
+  position: absolute;
+  right: 24rpx;
+  bottom: 22rpx;
+  font-size: 24rpx;
+  color: #E5484D;
+  padding: 6rpx 12rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 90rpx 40rpx 40rpx;
+}
+
+.empty-illustration {
+  width: 280rpx;
+  height: 234rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #252324;
+}
+
+.empty-hint {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8A8F99;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.add-bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(140rpx + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.add-btn {
+  width: 100%;
+  box-shadow: 0 12rpx 30rpx rgba(26, 189, 198, 0.35);
+}

@@ -1,0 +1,51 @@
+<view class="container tab-page">
+  <!-- 快捷入口 -->
+  <view class="quick-card">
+    <view class="quick-item" bindtap="goGenerate">
+      <image class="quick-icon" src="/images/icon-generate.svg" />
+      <view class="quick-text">生成周报</view>
+    </view>
+    <view class="quick-item" bindtap="goHistory">
+      <image class="quick-icon" src="/images/icon-history.svg" />
+      <view class="quick-text">历史周报</view>
+    </view>
+    <view class="quick-item" bindtap="goStats">
+      <image class="quick-icon" src="/images/icon-stats.svg" />
+      <view class="quick-text">数据看板</view>
+    </view>
+  </view>
+
+  <!-- 日期切换 -->
+  <view class="date-card">
+    <view class="date-arrow" bindtap="prevDay">‹</view>
+    <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+      <view class="date-center">
+        <view class="date-text">{{dateText}}</view>
+        <view class="date-week">{{weekday}}</view>
+      </view>
+    </picker>
+    <view class="date-arrow" bindtap="nextDay">›</view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-item card" wx:for="{{records}}" wx:key="id" bindtap="editRecord" data-id="{{item.id}}">
+    <view class="record-head">
+      <text class="tag {{tagClass(item.task_type)}}">{{item.task_type}}</text>
+      <text class="source-tag">{{item.source === 'voice' ? '🎤 语音' : '✍️ 文字'}}</text>
+    </view>
+    <view class="record-content">{{item.content}}</view>
+    <view class="record-del" catchtap="deleteRecord" data-id="{{item.id}}">删除</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{records.length === 0}}">
+    <image class="empty-illustration" src="/images/empty-record.svg" />
+    <view class="empty-title">{{isToday ? '本周还没有工作记录' : '当天还没有工作记录'}}</view>
+    <view class="empty-hint">点击下方按钮，快速添加工作随手记，支持文字/语音录入</view>
+  </view>
+
+  <!-- 底部添加按钮 -->
+  <view class="add-bar">
+    <button class="btn-primary add-btn" bindtap="goAdd">+ 添加工作记录</button>
+  </view>
+</view>

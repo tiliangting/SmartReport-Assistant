@@ -1,0 +1,64 @@
+<view class="container" wx:if="{{report}}">
+  <!-- 周报信息 -->
+  <view class="card">
+    <view class="report-title">{{report.title}}</view>
+    <view class="report-meta">
+      <text class="meta-chip">{{report.week_start}} ~ {{report.week_end}}</text>
+      <text class="meta-chip">{{templateName}}</text>
+      <text class="meta-chip {{report.status === 'final' ? 'chip-final' : 'chip-draft'}}">{{report.status === 'final' ? '已定稿' : '草稿'}}</text>
+    </view>
+  </view>
+
+  <!-- 预览模式 -->
+  <view class="card report-body" wx:if="{{!editing}}">
+    <block wx:for="{{paras}}" wx:key="index">
+      <view wx:if="{{item.type === 'h'}}" class="md-h">{{item.text}}</view>
+      <view wx:elif="{{item.type === 'li'}}" class="md-li">• {{item.text}}</view>
+      <view wx:elif="{{item.type === 'num'}}" class="md-li">{{item.num}}. {{item.text}}</view>
+      <view wx:elif="{{item.type === 'text'}}" class="md-text">{{item.text}}</view>
+      <view wx:elif="{{item.type === 'empty'}}" class="md-empty"></view>
+    </block>
+  </view>
+
+  <!-- 编辑模式 -->
+  <view class="card" wx:else>
+    <textarea class="edit-area" value="{{report.content}}" bindinput="onEditContent" maxlength="20000" auto-height />
+  </view>
+
+  <!-- 导出说明 -->
+  <view class="export-tip" wx:if="{{!editing}}">
+    <view class="tip-title">📄 导出 Word 说明</view>
+    <view class="tip-line">导出后会自动打开文档预览，点右上角「···」可保存到手机、转发微信好友或用其他应用打开。</view>
+    <view class="tip-line">文档保存在小程序内部目录，在手机文件管理器中无法直接找到，请通过预览页的右上角菜单保存。</view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="actions" wx:if="{{!editing}}">
+    <view class="action-item" bindtap="startEdit">
+      <view class="action-icon">✏️</view>
+      <view class="action-text">编辑</view>
+    </view>
+    <view class="action-item" bindtap="exportWord">
+      <view class="action-icon">📄</view>
+      <view class="action-text">导出Word</view>
+    </view>
+    <view class="action-item" bindtap="copyContent">
+      <view class="action-icon">📋</view>
+      <view class="action-text">复制</view>
+    </view>
+    <button class="action-item share-btn" open-type="share">
+      <view class="action-icon">💬</view>
+      <view class="action-text">分享</view>
+    </button>
+  </view>
+
+  <view class="edit-actions" wx:else>
+    <button class="btn-plain" bindtap="cancelEdit">取消</button>
+    <button class="btn-primary" bindtap="saveEdit">保存修改</button>
+  </view>
+
+  <view class="final-area" wx:if="{{!editing}}">
+    <button class="btn-plain" wx:if="{{report.status === 'draft'}}" bindtap="finalize">✔ 确认定稿（作为风格学习样本）</button>
+    <button class="btn-plain danger" bindtap="deleteReport">删除周报</button>
+  </view>
+</view>

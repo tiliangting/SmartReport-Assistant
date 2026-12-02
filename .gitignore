@@ -1,0 +1,28 @@
+# ===== 只上传项目源码：backend + miniprogram =====
+# 排除非源码目录（论文、设计图、工作记忆、旧仓库备份等）
+/.claude/
+/.workbuddy/
+/.git-backend-backup/
+/*.docx
+/*.png
+
+# ===== 后端敏感与缓存文件 =====
+backend/.env
+backend/.env.*
+!backend/.env.example
+**/__pycache__/
+*.py[cod]
+*.docx
+*.log
+*.db
+*.sqlite3
+
+# ===== 小程序缓存 =====
+miniprogram/miniprogram_npm/
+miniprogram/node_modules/
+
+# ===== 编辑器与系统文件 =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,66 @@
+<view class="container tab-page" wx:if="{{data}}">
+  <!-- 顶部指标 -->
+  <view class="stat-cards">
+    <view class="stat-card">
+      <view class="stat-num">{{data.record_count}}</view>
+      <view class="stat-label">本周记录条数</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{data.report_count}}</view>
+      <view class="stat-label">本周生成周报</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{data.total_records}}</view>
+      <view class="stat-label">累计记录</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{data.total_reports}}</view>
+      <view class="stat-label">累计周报</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">本周 {{data.week_start}} - {{data.week_end}}</view>
+    <view class="section-title">任务类型分布</view>
+    <view wx:if="{{data.task_type_distribution.length > 0}}">
+      <view class="bar-row" wx:for="{{data.task_type_distribution}}" wx:key="task_type">
+        <view class="bar-name">{{item.task_type}}</view>
+        <view class="bar-track">
+          <view class="bar-fill" style="width: {{item.count / maxTypeCount * 100}}%">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty small" wx:else>本周暂无记录</view>
+  </view>
+
+  <!-- 近 7 天活跃度：折线图（虚线 + 数据点 + 渐变面积） -->
+  <view class="card">
+    <view class="card-title">近 7 天活跃度趋势</view>
+    <view class="chart-surface" wx:if="{{line && line.points.length > 0}}">
+      <view class="gy-line" wx:for="{{line.grid}}" wx:key="label" style="top: {{item.y}}rpx"></view>
+      <view class="gy-label" wx:for="{{line.grid}}" wx:key="label" style="top: {{item.y}}rpx">{{item.label}}</view>
+      <view class="chart-area" style="clip-path: {{line.area}}; -webkit-clip-path: {{line.area}}"></view>
+      <view class="chart-segment" wx:for="{{line.segments}}" wx:key="index"
+        style="left: {{item.x}}rpx; top: {{item.y}}rpx; width: {{item.len}}rpx; transform: rotate({{item.angle}}deg)"></view>
+      <view class="chart-dot" wx:for="{{line.points}}" wx:key="label"
+        style="left: {{item.x}}rpx; top: {{item.y}}rpx"></view>
+      <view class="cx-label" wx:for="{{line.points}}" wx:key="label"
+        style="left: {{item.x}}rpx">{{item.label}}</view>
+    </view>
+    <view class="trend-empty" wx:else>暂无数据</view>
+  </view>
+
+  <!-- 近 8 周周报生成趋势：柱状图 -->
+  <view class="card">
+    <view class="card-title">近 8 周周报生成趋势</view>
+    <view class="chart-surface" wx:if="{{bar && bar.bars.length > 0}}">
+      <view class="gy-line" wx:for="{{bar.grid}}" wx:key="label" style="top: {{item.y}}rpx"></view>
+      <view class="gy-label" wx:for="{{bar.grid}}" wx:key="label" style="top: {{item.y}}rpx">{{item.label}}</view>
+      <view class="chart-bar" wx:for="{{bar.bars}}" wx:key="label"
+        style="left: {{item.x}}rpx; top: {{item.y}}rpx; width: {{item.w}}rpx; height: {{item.h}}rpx"></view>
+      <view class="cx-label" wx:for="{{bar.bars}}" wx:key="label"
+        style="left: {{item.x + item.w / 2}}rpx">{{item.label}}</view>
+    </view>
+    <view class="trend-empty" wx:else>暂无数据</view>
+  </view>
+</view>

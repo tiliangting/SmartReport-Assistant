@@ -1,0 +1,29 @@
+<view class="tab-wrap">
+  <view
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    bindtap="switchTab"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+  >
+    <view class="tab-icon">
+      <view wx:if="{{item.key === 'record'}}" class="ico ico-record">
+        <view class="ico-bar"></view>
+        <view class="ico-bar"></view>
+        <view class="ico-bar"></view>
+      </view>
+      <view wx:elif="{{item.key === 'stats'}}" class="ico ico-stats">
+        <view class="ico-clip"></view>
+        <view class="ico-bar"></view>
+        <view class="ico-bar"></view>
+        <view class="ico-bar"></view>
+      </view>
+      <view wx:else class="ico ico-profile">
+        <view class="ico-head"></view>
+        <view class="ico-body"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

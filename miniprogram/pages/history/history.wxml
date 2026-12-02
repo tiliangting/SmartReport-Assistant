@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索周报标题或内容关键词"
+      value="{{keyword}}"
+      bindinput="onKeyword"
+      confirm-type="search"
+      bindconfirm="doSearch"
+    />
+    <view class="search-btn" bindtap="doSearch">搜索</view>
+  </view>
+
+  <view class="report-list" wx:if="{{items.length > 0}}">
+    <view class="report-item card" wx:for="{{items}}" wx:key="id" bindtap="openReport" data-id="{{item.id}}">
+      <view class="item-head">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-status {{item.status === 'final' ? 'st-final' : 'st-draft'}}">{{item.status === 'final' ? '定稿' : '草稿'}}</view>
+      </view>
+      <view class="muted">{{item.week_start}} ~ {{item.week_end}} · {{item.template_code}}</view>
+      <view class="item-preview">{{item.preview}}</view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{loaded && items.length === 0}}">没有找到周报</view>
+
+  <view class="load-more muted" wx:if="{{items.length < total}}">上拉加载更多</view>
+  <view class="load-more muted" wx:if="{{items.length >= total && total > 0}}">已显示全部 {{total}} 篇周报</view>
+</view>

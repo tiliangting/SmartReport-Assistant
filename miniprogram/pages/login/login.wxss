@@ -1,0 +1,77 @@
+.login-page {
+  min-height: 100vh;
+  background: #EFF2F7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 140rpx;
+}
+
+.logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5FD6D9, #17B8BF);
+  color: #fff;
+  font-size: 76rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 184, 191, 0.3);
+}
+
+.app-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #252324;
+}
+
+.app-slogan {
+  font-size: 26rpx;
+  color: #8A8F99;
+  margin-top: 12rpx;
+}
+
+.login-form {
+  margin-top: 90rpx;
+  width: 84%;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 44rpx 36rpx;
+  box-shadow: 0 8rpx 30rpx rgba(31, 35, 41, 0.08);
+}
+
+.field-label {
+  font-size: 26rpx;
+  color: #555;
+  margin-bottom: 12rpx;
+}
+
+.field-input {
+  border: 2rpx solid #E5E8F0;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+  background: #F0F3F8;
+}
+
+.login-btn {
+  width: 100%;
+}
+
+.login-tip {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #A8ADB8;
+  text-align: center;
+  line-height: 1.6;
+}

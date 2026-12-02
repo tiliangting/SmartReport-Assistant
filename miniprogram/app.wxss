@@ -1,0 +1,107 @@
+/* 全局样式 —— 设计语言：白导航 + 浅灰蓝底白卡 + 青绿主色 */
+page {
+  background: #EFF2F7;
+  font-size: 28rpx;
+  color: #303030;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+/* tab 页给底部固定按钮和 tab 栏留出空间 */
+.tab-page {
+  padding-bottom: 260rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.04);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #303030;
+  margin-bottom: 16rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3FD0D2, #17B8BF);
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 0;
+  line-height: 92rpx;
+  height: 92rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 24rpx rgba(23, 184, 191, 0.32);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-plain {
+  background: #fff;
+  color: #17B8BF;
+  border: 2rpx solid #17B8BF;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  line-height: 76rpx;
+  height: 76rpx;
+  padding: 0 30rpx;
+}
+
+.btn-plain::after {
+  border: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+}
+
+.tag-dev { background: #DCF0F0; color: #0E8A90; }
+.tag-meet { background: #FFF3E0; color: #B26A00; }
+.tag-doc { background: #E7F6EC; color: #1D7A3E; }
+.tag-com { background: #FDECEC; color: #B33; }
+.tag-test { background: #F3E8FD; color: #6B2FA0; }
+.tag-study { background: #E8F2FB; color: #1F5C8B; }
+.tag-other { background: #F0F2F5; color: #666; }
+
+.muted {
+  color: #8A8F99;
+  font-size: 24rpx;
+}
+
+.empty {
+  text-align: center;
+  color: #252324;
+  padding: 100rpx 40rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.empty .empty-hint {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8A8F99;
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+}
+
+.space-between {
+  justify-content: space-between;
+}

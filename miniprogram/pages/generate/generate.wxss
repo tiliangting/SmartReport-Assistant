@@ -1,0 +1,105 @@
+.week-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F2F5FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.week-label {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #303030;
+}
+
+.picker-arrow {
+  color: #B4B8C2;
+  font-size: 32rpx;
+}
+
+.record-count {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #555;
+}
+
+.count-num {
+  color: #17B8BF;
+  font-weight: 700;
+  font-size: 30rpx;
+}
+
+.warn-text {
+  color: #D97706;
+}
+
+.tpl-item {
+  border: 3rpx solid #E9EBF2;
+  border-radius: 18rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  background: #fff;
+  transition: all 0.2s;
+}
+
+.tpl-active {
+  border-color: #17B8BF;
+  background: #F0FAFA;
+}
+
+.tpl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tpl-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #303030;
+}
+
+.tpl-radio {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 3rpx solid #C4C8D2;
+}
+
+.radio-on {
+  border-color: #17B8BF;
+  background: radial-gradient(circle, #17B8BF 0%, #17B8BF 45%, #fff 50%);
+}
+
+.tpl-desc {
+  font-size: 24rpx;
+  color: #8A8F99;
+  margin: 12rpx 0;
+}
+
+.tpl-sections {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.section-chip {
+  font-size: 20rpx;
+  background: #E0F2F2;
+  color: #0E8A90;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  margin: 0 10rpx 10rpx 0;
+}
+
+.generate-btn {
+  width: 100%;
+  margin-top: 20rpx;
+}
+
+.gen-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #A8ADB8;
+  margin-top: 20rpx;
+}

@@ -1,0 +1,16 @@
+<view class="login-page">
+  <view class="logo-area">
+    <view class="logo">周</view>
+    <view class="app-name">智能周报助手</view>
+    <view class="app-slogan">语音随手记 · AI 自动整理周报</view>
+  </view>
+
+  <view class="login-form">
+    <view class="field">
+      <view class="field-label">昵称（可选）</view>
+      <input class="field-input" placeholder="输入你的昵称" value="{{nickname}}" bindinput="onNickname" maxlength="20" />
+    </view>
+    <button class="btn-primary login-btn" bindtap="onLogin" loading="{{loading}}">微信一键登录</button>
+    <view class="login-tip">未配置微信 AppID 时，后端将使用开发模式模拟登录，可直接体验全部功能</view>
+  </view>
+</view>

@@ -1,0 +1,165 @@
+.stat-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat-card {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 34rpx 24rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.04);
+}
+
+.stat-num {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #17B8BF;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8A8F99;
+  margin-top: 12rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: #8A8F99;
+  margin: 16rpx 0 12rpx;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin: 16rpx 0;
+}
+
+.bar-name {
+  width: 110rpx;
+  font-size: 24rpx;
+  color: #555;
+  text-align: right;
+  padding-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  flex: 1;
+  background: #F0F2F5;
+  border-radius: 999rpx;
+  height: 36rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2BCFD1, #17B8BF);
+  border-radius: 999rpx;
+  color: #fff;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12rpx;
+  min-width: 40rpx;
+  box-sizing: border-box;
+  transition: width 0.4s;
+}
+
+/* ===== 趋势图：纯 view 绘制，无 canvas =====
+   绘图区坐标（rpx）：left=48 top=20，宽 582 高 236。
+   JS 预算所有坐标，模板只做绑定。 */
+.chart-surface {
+  position: relative;
+  width: 100%;
+  height: 300rpx;
+  margin-top: 12rpx;
+  overflow: hidden;
+}
+
+.gy-line {
+  position: absolute;
+  left: 48rpx;
+  right: 0;
+  height: 1rpx;
+  background: #EEF1F5;
+}
+
+.gy-label {
+  position: absolute;
+  left: 0;
+  width: 40rpx;
+  text-align: right;
+  font-size: 18rpx;
+  color: #9AA0A8;
+  transform: translateY(-50%);
+}
+
+.cx-label {
+  position: absolute;
+  top: 264rpx;
+  width: 80rpx;
+  text-align: center;
+  font-size: 17rpx;
+  color: #9AA0A8;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* 折线面积：clip-path 多边形 + 竖向渐变 */
+.chart-area {
+  position: absolute;
+  left: 48rpx;
+  top: 20rpx;
+  width: 582rpx;
+  height: 236rpx;
+  background: linear-gradient(180deg, rgba(23, 184, 191, 0.30), rgba(23, 184, 191, 0.02));
+}
+
+/* 折线段：一条绝对定位的细线，绕左端旋转到两点连线角度。
+   虚线用 repeating-linear-gradient 实现（小程序 border dashed 不稳定）。 */
+.chart-segment {
+  position: absolute;
+  height: 3rpx;
+  transform-origin: 0 50%;
+  -webkit-transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, #17B8BF 0, #17B8BF 10rpx, transparent 10rpx, transparent 17rpx);
+}
+
+.chart-dot {
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #17B8BF;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+}
+
+.chart-bar {
+  position: absolute;
+  background: linear-gradient(180deg, #3FD0D2, #17B8BF);
+  border-radius: 6rpx 6rpx 0 0;
+}
+
+.trend-empty {
+  height: 300rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #9AA0A8;
+}
+
+.empty.small {
+  padding: 40rpx 0;
+  color: #9AA0A8;
+}
